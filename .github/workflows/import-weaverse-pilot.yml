@@ -1,0 +1,40 @@
+name: Import Weaverse Pilot
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Harbor & Stride repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Download Pilot source
+        run: git clone --depth 1 https://github.com/Weaverse/pilot.git /tmp/weaverse-pilot
+
+      - name: Copy Pilot storefront while preserving Harbor & Stride workflows and secrets
+        run: |
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.weaverse/' --exclude='.env' --exclude='.env.*' --exclude='node_modules/' /tmp/weaverse-pilot/ ./
+          test -f package.json
+          test -d app
+          test -f vite.config.ts
+
+      - name: Commit Pilot storefront
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No Pilot changes to commit."
+          else
+            git commit -m "Import Weaverse Pilot storefront foundation"
+            git push origin HEAD:main
+          fi
