@@ -22,9 +22,9 @@ jobs:
       - name: Download Pilot source
         run: git clone --depth 1 https://github.com/Weaverse/pilot.git /tmp/weaverse-pilot
 
-      - name: Copy Pilot storefront while preserving Harbor & Stride workflows and secrets
+      - name: Replace starter files while preserving Harbor & Stride GitHub and Shopify configuration
         run: |
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.weaverse/' --exclude='.env' --exclude='.env.*' --exclude='node_modules/' /tmp/weaverse-pilot/ ./
+          rsync -a --delete --exclude='.git/' --exclude='.github/' --exclude='.weaverse/' --exclude='.env' --exclude='.env.*' --exclude='.shopify/' --exclude='.react-router/' --exclude='node_modules/' /tmp/weaverse-pilot/ ./
           test -f package.json
           test -d app
           test -f vite.config.ts
