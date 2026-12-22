@@ -29,12 +29,12 @@ jobs:
           test -d app
           test -f vite.config.ts
 
-      - name: Commit Pilot storefront
+      - name: Commit Pilot storefront to a review branch
         run: |
           git add -A
           if git diff --cached --quiet; then
             echo "No Pilot changes to commit."
           else
             git commit -m "Import Weaverse Pilot storefront foundation"
-            git push origin HEAD:main
+            git push origin HEAD:weaverse-pilot-import
           fi
